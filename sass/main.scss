@@ -1,0 +1,160 @@
+@import 'variables.scss';
+
+$list-movies: 'list-movies-contain-movie';
+$nav: 'nav-bar-containt';
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: monospace;
+}
+
+body {
+    color: $bg-color;
+    background-color: $bg-color;
+    width: 100%;
+    
+    main {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: $base-gap;
+        margin-top: 20px;
+        
+        h1 {
+            color: $text-color;
+        }
+        
+        .main-search {
+            width: 500px;
+            border: none;
+            padding: $base-padding;
+            border-radius: $base-radios;
+            
+            &:focus {
+                outline: none;
+            }
+        }
+        
+        .list-movies-contain {
+            width: 100%;
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            grid-template-columns: repeat(3, 200px);
+            height: 100%;
+            gap: $base-gap;
+            
+            .#{$list-movies} {
+                width: 100%;
+                cursor: pointer;
+                
+                .list-movies-contain-movie_img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+                
+                .list-movies-contain-movie_img-text {
+                    color: $text-color;
+                }
+                
+                .list-movies-contain-movie-score {
+                    color: $text-color;
+                }
+                
+                &:hover {
+                    transform: translateY(-5px);
+                    opacity: .7;
+                }
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-search {
+                width: 90%;
+                max-width: 400px;
+            }
+            
+            .list-movies-contain {
+                grid-template-columns: repeat(2, 1fr);
+                gap: $base-gap ;
+                padding: 0 15px;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .main-search {
+                width: 95%;
+                padding: $base-padding ;
+            }
+            
+            .list-movies-contain {
+                grid-template-columns: 1fr;
+                gap: $base-gap * 0.6;
+                padding: 0 10px;
+            }
+        }
+    }
+    
+    .#{$nav} {
+        background-color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $base-padding;
+        
+        .nav-bar-containt-img {
+            width: 170px;
+        } 
+        
+        .nav-bar-containt-items {
+            display: flex;
+            gap: $base-gap;
+            
+            .nav-bar-containt-items-icon {
+                width: 40px;
+            }
+            
+            .nav-bar-containt-items-btn {
+                padding: $base-padding;
+                border-radius: $base-radios;
+                border: none;
+                cursor: pointer;
+                
+                &:hover {
+                    background-color: #ddd;
+                }
+            }
+        }
+        
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: $base-gap;
+            
+            .nav-bar-containt-items {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            padding: $base-padding ;
+            
+            .nav-bar-containt-img {
+                width: 140px;
+            }
+            
+            .nav-bar-containt-items {
+                flex-wrap: wrap;
+                
+                .nav-bar-containt-items-btn {
+                    padding: $base-padding ;
+                }
+            }
+        }
+    }
+}
